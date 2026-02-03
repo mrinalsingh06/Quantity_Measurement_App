@@ -7,98 +7,156 @@ import static org.junit.Assert.*;
 
 public class Quantity_Measurement_AppTest {
 
-    // feet to feet same value
+    //1
+   @Test
+   public void testEquality_YardToYard_SameValue(){
+       Length l1 = new Length(1.0, Length.LengthUnit.YARDS);
+       Length l2 = new Length(1.0, Length.LengthUnit.YARDS);
+
+       assertEquals(l1, l2);
+   }
+
+   // 2
+   @Test
+    public void testEquality_YardtoYard_DifferentValue(){
+       Length l1 = new Length(1.0, Length.LengthUnit.YARDS);
+       Length l2 = new Length(2.0, Length.LengthUnit.YARDS);
+
+       assertNotEquals(l1, l2);
+   }
+
+   // 3
+   @Test
+    public void testEquality_YardToFeet_EquivalentValue(){
+       Length yard = new Length(1.0, Length.LengthUnit.YARDS);
+       Length feet = new Length(3.0, Length.LengthUnit.FEET);
+
+       assertEquals(yard, feet);
+   }
+
+   // 4
     @Test
-    public void testFeetEquality(){
-        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
-        Length feet2 = new Length(1.0, Length.LengthUnit.FEET);
+    public void testEquality_FeetToYard_EquivalentValue(){
+        Length feet = new Length(3.0, Length.LengthUnit.FEET);
+        Length yard = new Length(1.0, Length.LengthUnit.YARDS);
 
-        assertEquals(feet1, feet2);
+        assertEquals(feet, yard);
     }
 
-    // inch to inch same value
+    // 5
     @Test
-    public void testInchesEquality(){
-        Length inches1 = new Length(12.0, Length.LengthUnit.INCHES);
-        Length inches2 = new Length(12.0, Length.LengthUnit.INCHES);
+    public void testEquality_YardToInches_EquivalentValue(){
+       Length yard = new Length(1.0, Length.LengthUnit.YARDS);
+       Length inches = new Length(36.0, Length.LengthUnit.INCHES);
 
-        assertEquals(inches1, inches2);
+       assertEquals(yard, inches);
     }
 
-    // feet to inch equal value
+    // 6
     @Test
-    public void testFeetInchesComparison(){
-        Length inches = new Length(1.0, Length.LengthUnit.FEET);
-        Length feet = new Length(12.0, Length.LengthUnit.INCHES);
+    public void testEquality_InchesToYard_EquivalentValue(){
+       Length inches = new Length(36.0, Length.LengthUnit.INCHES);
+       Length yard = new Length(1.0, Length.LengthUnit.YARDS);
 
-        assertEquals(inches, feet);
+       assertEquals(inches, yard);
     }
 
-    // inch to feet equal value
+    // 7
     @Test
-    public void testInchesFeetComparison(){
-        Length inches = new Length(12.0, Length.LengthUnit.INCHES);
-        Length feet = new Length(1.0, Length.LengthUnit.FEET);
+    public void testEquality_YardToFeet_NonEquivalentValue(){
+       Length yard = new Length(1.0, Length.LengthUnit.YARDS);
+       Length feet = new Length(2.0, Length.LengthUnit.FEET);
 
-        assertEquals(inches, feet);
+       assertNotEquals(yard, feet);
     }
 
-    // feet to feet different value
+    // 8
     @Test
-    public void testFeetInequality(){
-        Length feet1 = new Length(1.0, Length.LengthUnit.FEET);
-        Length feet2 = new Length(2.0, Length.LengthUnit.FEET);
-
-        assertNotEquals(feet1,feet2);
+    public void TestEquality_centimeterToInches_EquivalentValue(){
+       Length centimeter = new Length(1.0, Length.LengthUnit.CENTIMETERS);
+       Length inches = new Length(0.393701, Length.LengthUnit.INCHES);
+       assertEquals(centimeter, inches);
     }
 
-    // inch to inch different value
+    // 9
     @Test
-    public void testInchesInequality(){
-        Length inches1 = new Length(12.0, Length.LengthUnit.INCHES);
-        Length inches2 = new Length(24.0, Length.LengthUnit.INCHES);
+    public void TestEquality_centimeterToFeet_NonEquivalentValue(){
+       Length centimeter = new Length(1.0, Length.LengthUnit.CENTIMETERS);
+       Length feet = new Length(1.0, Length.LengthUnit.FEET);
 
-        assertNotEquals(inches1, inches2);
+       assertNotEquals(centimeter, feet);
     }
 
+    // 10
     @Test
-    public void testCrossUnitInequality(){
-        Length feet = new Length(2.0, Length.LengthUnit.FEET);
-        Length inches = new Length(12.0, Length.LengthUnit.INCHES);
+    public void testEquality_MultiUnit_TransitiveProperty(){
+       Length yard = new Length(1.0, Length.LengthUnit.YARDS);
+       Length feet = new Length(3.0, Length.LengthUnit.FEET);
+       Length inches = new Length(36.0, Length.LengthUnit.INCHES);
 
-        assertNotEquals(feet, inches);
+       assertEquals(yard, feet);
+       assertEquals(feet, inches);
+       assertEquals(yard, inches);
     }
 
-    // null unit
-    // java not allows invalid enum values, testing constructor rejects null unit
+    // 11
     @Test
-    public void testEquality_NullUnit(){
-        assertThrows(IllegalArgumentException.class,
-                ()-> new Length(0.0, null));
+    public void testEquality_YardWithNull(){
+       Length length = new Length(1.0, Length.LengthUnit.YARDS);
+
+       assertNotEquals(length, null);
     }
 
-    // Invalid unit
+    // 12
     @Test
-    public void testEquality_InvalidUnit(){
-        Exception exception = assertThrows(IllegalArgumentException.class,
-                ()->new Length(1.0, null));
+    public void testEquality_YardSameReference(){
+       Length length = new Length(1.0, Length.LengthUnit.YARDS);
+       assertEquals(length, length);
     }
 
-    // same reference
-    public void testSameReference(){
-        Length length = new Length(1.0, Length.LengthUnit.FEET);
-
-        assertEquals(length, length);
-    }
-
+    // 13
     @Test
-    public void testNullComparison(){
-        Length length = new Length(1.0, Length.LengthUnit.FEET);
-
-        assertNotEquals(length, null);
+    public void testEquality_YardNullComparison(){
+       Length yard = new Length(1.0, Length.LengthUnit.YARDS);
+       assertFalse(yard.equals(null));
     }
 
+    // 14
+    @Test
+    public void testEquality_centimetersWithNullUnit(){
+        Exception exception = assertThrows(
+                IllegalArgumentException.class,()->new Length(10.0, null)
+        );
+        assertEquals("Unit cannot be null", exception.getMessage());
+    }
 
+    // 15
+    @Test
+    public void testEquality_CentimetersWithSameReference(){
+       Length centimeters = new Length(100.0, Length.LengthUnit.CENTIMETERS);
+
+       assertTrue(centimeters.equals(centimeters));
+    }
+
+    // 16
+    @Test
+    public void testEquality_CentimetersNullComparision(){
+       Length centimeters = new Length(100.0, Length.LengthUnit.CENTIMETERS);
+
+       assertFalse(centimeters.equals(null));
+    }
+
+    // 17
+    @Test
+    public void testEquality_AllUnit_ComplexScenario(){
+       Length yards = new Length(2.0, Length.LengthUnit.YARDS);
+       Length feet = new Length(6.0, Length.LengthUnit.FEET);
+       Length inches = new Length(72.0, Length.LengthUnit.INCHES);
+
+       assertTrue(yards.equals(feet));
+       assertTrue(feet.equals(inches));
+       assertTrue(yards.equals(inches));
+    }
 }
 
 

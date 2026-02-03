@@ -11,12 +11,13 @@ public class Length {
     private LengthUnit unit;
 
     // enum is used instead of String or int, provide fixed and predefined values, type safe
-    //
     public enum LengthUnit {
 
         // 1 ft=12 inch
         FEET(12.0),
-        INCHES(1.0);
+        INCHES(1.0),
+        YARDS(36.0),
+        CENTIMETERS(0.393701);
 
         private final double conversionFactor;
 
@@ -31,11 +32,10 @@ public class Length {
         }
     }
 
-    // Constructor
     // fail fast for null unit test unless null will cause null pointerexp
     public Length(double value, LengthUnit unit){
         if (unit == null){
-            throw new IllegalArgumentException("Length unit cannot be null");
+            throw new IllegalArgumentException("Unit cannot be null");
         }
         this.value = value;
         this.unit = unit;
@@ -43,13 +43,15 @@ public class Length {
 
     // Convert any unit to base unit so here it is doing Length to base unit(inches)
     private double convertToBaseUnit(){
-        return value * unit.getConversionFactor();
+//        return value * unit.getConversionFactor();
+        return Math.round(value * unit.getConversionFactor() * 100.0)/100.0;
     }
 
     // Compare two length objects
     // converts both objects to base unit, compares numeric values and return true if equal
     // Double.compare() is safe for floating point values
     public boolean compare(Length thatLength){
+        if (thatLength ==  null) return false;
         return Double.compare(this.convertToBaseUnit(), thatLength.convertToBaseUnit())==0;
     }
 
@@ -72,5 +74,19 @@ public class Length {
         // Convert both values to base unit(inch) also compares numeric values
         return Double.compare(this.convertToBaseUnit(), length.convertToBaseUnit())==0;
 
+    }
+
+    public static void main(String[] args) {
+        Length length1 = new Length(1.0, LengthUnit.FEET);
+        Length length2 = new Length(12.0, LengthUnit.INCHES);
+        System.out.println("Are lengths Equal? " + length1.equals(length2));
+
+        Length length3 = new Length(1.0, LengthUnit.YARDS);
+        Length length4 = new Length(36.0, LengthUnit.INCHES);
+        System.out.println("Are lengths Equal? " + length3.equals(length4));
+
+        Length length5 = new Length(100.0, LengthUnit.CENTIMETERS);
+        Length length6 = new Length(39.3701, LengthUnit.INCHES);
+        System.out.println("Are lengths Equal? " + length5.equals(length6));
     }
 }
