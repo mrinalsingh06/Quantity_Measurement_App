@@ -6,32 +6,50 @@ public class Quantity_Measurement_App {
         return length1.equals(length2);
     }
 
-    public static boolean demonstrateLengthComparison
-            (double value1, Length.LengthUnit unit1,
-             double value2, Length.LengthUnit unit2){
-
-        Length length1 = new Length(value1, unit1);
-        Length length2 = new Length(value2, unit2);
-
+    public static boolean demonstrateLengthComparison(
+            Length length1, Length length2){
         return length1.equals(length2);
     }
 
+    public static Length demonstrateLengthConversion(
+            double value,
+            Length.LengthUnit fromUnit,
+            Length.LengthUnit toUnit)
+    {
+        Length length = new Length(value, fromUnit);
+        return length.convertTo(toUnit);
+    }
+
+    public static Length demonstrateLengthConversion(
+            Length length,
+            Length.LengthUnit toUnit){
+        return length.convertTo(toUnit);
+    }
+
     public static void main(String[] args) {
+        System.out.println("Input: convert(1.0, FEET, Inches) -> Output "
+        + demonstrateLengthConversion(1.0,
+                Length.LengthUnit.FEET,
+                Length.LengthUnit.INCHES).getValue());
 
-        demonstrateLengthComparison(1.0, Length.LengthUnit.FEET,
-                12.0, Length.LengthUnit.INCHES);
+        System.out.println("Input: convert(3.0, YARDS, FEET) -> Output " +
+                demonstrateLengthConversion(3.0,
+                        Length.LengthUnit.YARDS,
+                        Length.LengthUnit.FEET).getValue());
 
-        demonstrateLengthComparison(1.0, Length.LengthUnit.YARDS,
-                36.0, Length.LengthUnit.INCHES);
+        System.out.println("Input: convert(36.0, INCHES, YARDS) -> Output " +
+                demonstrateLengthConversion(36.0,
+                        Length.LengthUnit.INCHES,
+                        Length.LengthUnit.YARDS).getValue());
 
-        demonstrateLengthComparison(100.0, Length.LengthUnit.CENTIMETERS,
-                39.3701, Length.LengthUnit.INCHES);
+        System.out.println("Input: convert(1.0, CENTIMETERS, INCHES) -> Output " +
+                demonstrateLengthConversion(1.0,
+                        Length.LengthUnit.CENTIMETERS,
+                        Length.LengthUnit.INCHES).getValue());
 
-        demonstrateLengthComparison(3.0, Length.LengthUnit.FEET,
-                1.0, Length.LengthUnit.YARDS);
-
-        demonstrateLengthComparison(30.48, Length.LengthUnit.CENTIMETERS,
-                1.0, Length.LengthUnit.FEET);
-
+        System.out.println("Input: convert(0.0, FEET, INCHES) -> Output " +
+                demonstrateLengthConversion(0.0,
+                        Length.LengthUnit.FEET,
+                        Length.LengthUnit.INCHES).getValue());
     }
 }
