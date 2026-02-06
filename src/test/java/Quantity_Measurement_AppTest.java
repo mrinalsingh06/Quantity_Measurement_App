@@ -209,6 +209,147 @@ public class Quantity_Measurement_AppTest {
                 new Length(Double.POSITIVE_INFINITY,
                         Length.LengthUnit.FEET));
     }
+
+    // UC6
+
+    //1
+    @Test
+    public void testAddition_SameUnit_FeetPlusFeet(){
+        Length result = new Length(1.0,
+                Length.LengthUnit.FEET)
+                .add(new Length(2.0,
+                        Length.LengthUnit.FEET));
+        assertEquals(new Length(3.0,
+                Length.LengthUnit.FEET), result);
+    }
+
+    // 2
+    @Test
+    public void testAddition_SameUnit_InchPlusInch(){
+        Length result = new Length(6.0,
+                Length.LengthUnit.INCHES)
+                .add(new Length(6.0,
+                        Length.LengthUnit.INCHES));
+        assertEquals(new Length(12.0,
+                Length.LengthUnit.INCHES), result);
+    }
+
+    // 3
+    @Test
+    public void testAddition_CrossUnit_FeetPlusInches(){
+        Length result = new Length(1.0,
+                Length.LengthUnit.FEET)
+                .add(new Length(12.0,
+                        Length.LengthUnit.INCHES));
+        assertEquals(new Length(2.0,
+                Length.LengthUnit.FEET), result);
+    }
+
+    // 4
+    @Test
+    public void testAddition_CrossUnit_InchPlusFeet(){
+        Length result = new Length(12.0,
+                Length.LengthUnit.INCHES)
+                .add(new Length(1.0,
+                        Length.LengthUnit.FEET));
+        assertEquals(new Length(24.0,
+                Length.LengthUnit.INCHES), result);
+    }
+
+    // 5
+    @Test
+    public void testAddition_CrossUnit_YardPlusFeet(){
+        Length result = new Length(1.0,
+                Length.LengthUnit.YARDS)
+                .add(new Length(3.0,
+                        Length.LengthUnit.FEET));
+        assertEquals(new Length(2.0,
+                Length.LengthUnit.YARDS), result);
+    }
+
+    // 6
+    @Test
+    public void testAddition_CrossUnit_CentimeterPlusInch(){
+        Length result = new Length(2.54,
+                Length.LengthUnit.CENTIMETERS)
+                .add(new Length(1.0,
+                        Length.LengthUnit.INCHES));
+        assertEquals(new Length(5.08,
+                Length.LengthUnit.CENTIMETERS), result);
+    }
+
+    // 7
+    @Test
+    public void testAddition_Commutativity(){
+        Length result1 = new Length(1.0,
+                Length.LengthUnit.FEET)
+                .add(new Length(12.0,
+                        Length.LengthUnit.INCHES));
+
+        Length result2 = new Length(12.0,
+                Length.LengthUnit.INCHES)
+                .add(new Length(1.0,
+                        Length.LengthUnit.FEET));
+
+        assertEquals(result1, result2);
+    }
+
+    // 8
+    @Test
+    public void testAddition_WithZero(){
+        Length result = new Length(5.0,
+                Length.LengthUnit.FEET)
+                .add(new Length(0.0,
+                        Length.LengthUnit.INCHES));
+
+        assertEquals(new Length(5.0,
+                Length.LengthUnit.FEET), result);
+    }
+
+    // 9
+    @Test
+    public void testAddition_NegativeValues(){
+        Length result = new Length(5.0,
+                Length.LengthUnit.FEET)
+                .add(new Length(-2.0,
+                        Length.LengthUnit.FEET));
+
+        assertEquals(new Length(3.0,
+                Length.LengthUnit.FEET), result);
+    }
+
+    // 10
+    @Test
+    public void testAddition_NullSecondOperand(){
+        Length length = new Length(1.0,
+                Length.LengthUnit.FEET);
+
+        assertThrows(IllegalArgumentException.class,
+                ()-> length.add(null));
+    }
+
+    // 11
+    @Test
+    public void testAddition_LargeValues(){
+        Length result = new Length(1000000.0,
+                Length.LengthUnit.FEET)
+                .add(new Length(1000000.0,
+                        Length.LengthUnit.FEET));
+
+        assertEquals(new Length(2000000.0,
+                Length.LengthUnit.FEET), result);
+    }
+
+    // 12
+    @Test
+    public void testAddition_SmallValues(){
+        Length result = new Length(0.001,
+                Length.LengthUnit.FEET)
+                .add(new Length(0.002,
+                        Length.LengthUnit.FEET));
+
+        assertEquals(new Length(0.003,
+                Length.LengthUnit.FEET), result);
+    }
+
 }
-
-

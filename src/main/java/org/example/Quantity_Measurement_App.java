@@ -7,8 +7,9 @@ public class Quantity_Measurement_App {
     }
 
     public static boolean demonstrateLengthComparison(
-            Length length1, Length length2){
-        return length1.equals(length2);
+            Length length1,
+            Length length2){
+        return demonstrateLengthEquality(length1, length2);
     }
 
     public static Length demonstrateLengthConversion(
@@ -20,36 +21,53 @@ public class Quantity_Measurement_App {
         return length.convertTo(toUnit);
     }
 
-    public static Length demonstrateLengthConversion(
-            Length length,
-            Length.LengthUnit toUnit){
-        return length.convertTo(toUnit);
+//    public static Length demonstrateLengthConversion(
+//            Length length,
+//            Length.LengthUnit toUnit){
+//        return length.convertTo(toUnit);
+//    }
+
+    public static Length demonstrateLengthAddition(Length length1,
+                                                   Length length2){
+        return length1.add(length2);
     }
 
     public static void main(String[] args) {
-        System.out.println("Input: convert(1.0, FEET, Inches) -> Output "
-        + demonstrateLengthConversion(1.0,
-                Length.LengthUnit.FEET,
-                Length.LengthUnit.INCHES).getValue());
 
-        System.out.println("Input: convert(3.0, YARDS, FEET) -> Output " +
-                demonstrateLengthConversion(3.0,
-                        Length.LengthUnit.YARDS,
-                        Length.LengthUnit.FEET).getValue());
+        System.out.println(demonstrateLengthAddition(
+                new Length(1.0, Length.LengthUnit.FEET),
+                new Length(12.0, Length.LengthUnit.INCHES)
+        ));
 
-        System.out.println("Input: convert(36.0, INCHES, YARDS) -> Output " +
-                demonstrateLengthConversion(36.0,
-                        Length.LengthUnit.INCHES,
-                        Length.LengthUnit.YARDS).getValue());
+        System.out.println(demonstrateLengthAddition(
+                new Length(12.0, Length.LengthUnit.INCHES),
+                new Length(1.0, Length.LengthUnit.FEET)
+        ));
 
-        System.out.println("Input: convert(1.0, CENTIMETERS, INCHES) -> Output " +
-                demonstrateLengthConversion(1.0,
-                        Length.LengthUnit.CENTIMETERS,
-                        Length.LengthUnit.INCHES).getValue());
+        System.out.println(demonstrateLengthAddition(
+                new Length(1.0, Length.LengthUnit.YARDS),
+                new Length(3.0, Length.LengthUnit.FEET)
+        ));
 
-        System.out.println("Input: convert(0.0, FEET, INCHES) -> Output " +
-                demonstrateLengthConversion(0.0,
-                        Length.LengthUnit.FEET,
-                        Length.LengthUnit.INCHES).getValue());
+        System.out.println(demonstrateLengthAddition(
+                new Length(36.0, Length.LengthUnit.INCHES),
+                new Length(1.0, Length.LengthUnit.YARDS)
+        ));
+
+        System.out.println(demonstrateLengthAddition(
+                new Length(2.54, Length.LengthUnit.CENTIMETERS),
+                new Length(1.0, Length.LengthUnit.INCHES)
+        ));
+
+        System.out.println(demonstrateLengthAddition(
+                new Length(5.0, Length.LengthUnit.FEET),
+                new Length(0.0, Length.LengthUnit.INCHES)
+        ));
+
+        System.out.println(demonstrateLengthAddition(
+                new Length(5.0, Length.LengthUnit.FEET),
+                new Length(-2.0, Length.LengthUnit.FEET)
+        ));
+
     }
 }
