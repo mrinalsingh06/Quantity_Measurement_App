@@ -21,15 +21,12 @@ public class Length {
 
         private final double conversionFactor;
 
-        // enum constant stores extra data so here it stores conversion factor
-        // enum constructor runs once per constant
-        LengthUnit(double conversionFactor){
+        LengthUnit(double conversionFactor) {
             this.conversionFactor = conversionFactor;
         }
-
-        public double getConversionFactor() {
-            return conversionFactor;
-        }
+            public double getConversionFactor(){
+                return conversionFactor;
+            }
     }
     
     // fail fast for null unit test unless null will cause null pointerexp
@@ -47,7 +44,7 @@ public class Length {
 
     // Convert any unit to base unit so here it is doing Length to base unit(inches)
     private double convertToBaseUnit(){
-        return round(value*unit.getConversionFactor());
+        return value * unit.getConversionFactor();
     }
 
     // Compare two length objects
@@ -79,36 +76,60 @@ public class Length {
     }
 
     public Length convertTo(LengthUnit targetUnit){
-        if (targetUnit == null) {
-        throw new IllegalArgumentException("Target unit cannot be null");
-        }
+//        if (targetUnit == null) {
+//        throw new IllegalArgumentException("Target unit cannot be null");
+//        }
         double baseValue = convertToBaseUnit();
         double convertedValue = 
                 convertFromBaseToTargetUnit(baseValue, targetUnit);
         return new
-                Length(round(convertedValue), targetUnit);
+                Length(round(convertedValue, targetUnit), targetUnit);
         }
+
+    public Length add(Length thatLength){
+//        if (thatLength==null){
+//            throw new IllegalArgumentException("Length cannot be null");
+//        }
+//
+//        double sumInInches = this.convertToBaseUnit() +
+//                thatLength.convertToBaseUnit();
+//
+//        double resultValue = convertFromBaseToTargetUnit(sumInInches, this.unit);
+//
+//        return new Length(round(resultValue), this.unit);
+        return addAndConvert(thatLength, this.unit);
+    }
+
+    public Length add(Length length, LengthUnit targetUnit){
+//        if (length == null) {
+//            throw new IllegalArgumentException("Target Unit cannot be null");
+//        }
+        return addAndConvert(length, targetUnit);
+    }
+
+    private Length addAndConvert(Length length, LengthUnit targetUnit){
+        double sunInInches = this.convertToBaseUnit() +
+                length.convertToBaseUnit();
+        double converted =
+                convertFromBaseToTargetUnit(sunInInches, targetUnit);
+        return new
+                Length(round(converted, targetUnit), targetUnit);
+    }
 
     private double convertFromBaseToTargetUnit(double lengthInInches, LengthUnit targetUnit) {
         return lengthInInches/targetUnit.getConversionFactor();
     }
 
-    public Length add(Length thatLength){
-        if (thatLength==null){
-            throw new IllegalArgumentException("Length cannot be null");
-        }
-
-        double sumInInches = this.convertToBaseUnit() +
-                thatLength.convertToBaseUnit();
-
-        double resultValue = convertFromBaseToTargetUnit(sumInInches, this.unit);
-
-        return new Length(round(resultValue), this.unit);
+    private double round(double value, LengthUnit unit){
+        int precision = (unit == LengthUnit.YARDS) ? 3 : 2;
+        double factor = Math.pow(10, precision);
+        return Math.round(value*factor)/factor;
     }
 
     @Override
     public String toString(){
-        return String.format("%.2f%s", value, unit);
+        return
+                 value + ", " + unit + ")";
         }
 
         public double getValue(){
