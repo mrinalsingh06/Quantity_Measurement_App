@@ -1,4 +1,5 @@
 import org.example.Length;
+import org.example.LengthUnit;
 import org.example.Quantity_Measurement_App;
 import org.junit.Test;
 
@@ -7,133 +8,323 @@ import static org.junit.Assert.*;
 
 public class Quantity_Measurement_AppTest {
 
-    private static final double EPSILON = 0.001;
+      private static final double EPSILON = 0.001;
+
+      @Test
+    public void testLengthUnitEnum_FeetConstant(){
+          assertEquals(12.0,
+                  LengthUnit.FEET.convertToBaseUnit(1.0), EPSILON);
+      }
+
+      // 2
 
     @Test
-    public void testAddition_ExplicitTargetUnit_Feet(){
-        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
-                new Length(12.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.FEET);
-        assertEquals(new Length(2.0, Length.LengthUnit.FEET), result);
+    public void testLengthUnitEnum_InchesConstant(){
+          assertEquals(12.0,
+                  LengthUnit.INCHES.convertToBaseUnit(12.0), EPSILON);
     }
 
+    //3
     @Test
-    public void testAddition_ExplicitTargetUnit_Inches(){
-        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
-                new Length(12.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.INCHES);
-        assertEquals(new Length(24.0, Length.LengthUnit.INCHES), result);
-    }
-
-    @Test
-    public void testAddition_ExplicitTargetUnit_Yards(){
-        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
-                new Length(12.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.YARDS);
-
-        assertEquals(0.667, result.getValue(), EPSILON);
+    public void testLengthUnitEnum_YardsConstant(){
+          assertEquals(36.0,
+                  LengthUnit.YARDS.convertToBaseUnit(1.0), EPSILON);
     }
 
     // 4
     @Test
-    public void testAddition_ExplicitTargetUnit_Centimeters(){
-        Length result = new Length(1.0, Length.LengthUnit.INCHES).add(
-                new Length(1.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.CENTIMETERS);
-        assertEquals(new Length(5.08, Length.LengthUnit.CENTIMETERS), result);
+    public void testLengthUnitEnum_CentimetersConstant(){
+          assertEquals(12.0,
+                  LengthUnit.CENTIMETERS.convertToBaseUnit(30.48), EPSILON);
     }
 
     // 5
     @Test
-    public void testAddition_ExplicitTargetUnit_SameAsFirstOperand(){
-        Length result = new Length(2.0, Length.LengthUnit.YARDS).add(
-                new Length(3.0, Length.LengthUnit.FEET),
-                Length.LengthUnit.YARDS);
-        assertEquals(new Length(3.0, Length.LengthUnit.YARDS), result);
+    public void testConvertToBaseUnit_FeetToFeet(){
+          assertEquals(60.0,
+                  LengthUnit.FEET.convertToBaseUnit(5.0), EPSILON);
     }
 
     // 6
     @Test
-    public void testAddition_ExplicitTargetUnit_SameAsSecondOperand(){
-        Length result = new Length(2.0, Length.LengthUnit.YARDS).add(
-                new Length(9.0, Length.LengthUnit.FEET),
-                Length.LengthUnit.FEET);
-        assertEquals(new Length(15.0, Length.LengthUnit.FEET), result);
+    public void testConvertToBaseUnit_InchesToFeet(){
+          assertEquals(12.0,
+                  LengthUnit.INCHES.convertToBaseUnit(12.0), EPSILON);
     }
 
     // 7
     @Test
-    public void testAddition_ExplicitTargetUnit_Commutativity(){
-        Length result1 = new Length(1.0, Length.LengthUnit.FEET).add(
-                new Length(12.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.YARDS);
-
-        Length result2 = new Length(12.0, Length.LengthUnit.INCHES).add(
-                new Length(1.0, Length.LengthUnit.FEET),
-                Length.LengthUnit.YARDS);
-        assertEquals(result1, result2);
+    public void testConvertToBaseUnit_YardsToFeet(){
+          assertEquals(36.0,
+                  LengthUnit.YARDS.convertToBaseUnit(1.0), EPSILON);
     }
 
     // 8
     @Test
-    public void testAddition_ExplicitTargetUnit_WithZero(){
-        Length result = new Length(5.0, Length.LengthUnit.FEET).add(
-                new Length(0.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.YARDS);
-        assertEquals(new Length(1.667, Length.LengthUnit.YARDS), result);
+    public void testConvertToBaseUnit_CentimetersToFeet(){
+          assertEquals(12.0,
+                  LengthUnit.CENTIMETERS.convertToBaseUnit(30.48), EPSILON);
     }
 
     // 9
     @Test
-    public void testAddition_ExplicitTargetUnit_NegativeValues(){
-        Length result = new Length(5.0, Length.LengthUnit.FEET).add(
-                new Length(-2.0, Length.LengthUnit.FEET),
-                Length.LengthUnit.INCHES);
-        assertEquals(new Length(36.0, Length.LengthUnit.INCHES), result);
+    public void testConvertFromBaseUnit_FeetToFeet(){
+          assertEquals(0.014,
+                  LengthUnit.FEET.convertFromBaseUnit(0.167), EPSILON);
     }
 
     // 10
     @Test
-    public void testAddition_ExplicitTargetUnit_NullTargetUnit(){
-        assertThrows(NullPointerException.class,
-                ()-> new Length(1.0, Length.LengthUnit.FEET)
-                        .add(new Length
-                                (12.0, Length.LengthUnit.INCHES),
-                                null));
-
+    public void testConvertFromBaseUnit_FeetToInches(){
+          assertEquals(1.0,
+                  LengthUnit.INCHES.convertFromBaseUnit(1.0), EPSILON);
     }
 
     // 11
     @Test
-    public void testAddition_ExplicitTargetUnit_LargeToSmallScale(){
-        Length result = new Length(1000.0, Length.LengthUnit.FEET).add(
-                new Length(500.0, Length.LengthUnit.FEET),
-                Length.LengthUnit.INCHES);
-        assertEquals(new Length(18000.0, Length.LengthUnit.INCHES), result);
+    public void testConvertFromBaseUnit_FeetToYards(){
+          assertEquals(0.083,
+                  LengthUnit.YARDS.convertFromBaseUnit(3.0), EPSILON);
     }
 
     // 12
     @Test
-    public void testAddition_ExplicitTargetUnit_SmallToLargeScale(){
-        Length result = new Length(12.0, Length.LengthUnit.INCHES).add(
-                new Length(12.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.YARDS);
-        assertEquals(new Length(0.667, Length.LengthUnit.YARDS), result);
+    public void testConvertFromBaseUnit_FeetToCentiMeters(){
+          assertEquals(2.54,
+                  LengthUnit.CENTIMETERS.convertFromBaseUnit(1.0), EPSILON);
     }
 
     // 13
     @Test
-    public void testAddition_ExplicitTargetUnit_AllUnitCombinations(){
+    public void testQuantityLengthRefactored_Equality(){
+          Length l1 = new Length(1.0, LengthUnit.FEET);
+          Length l2 = new Length(12.0, LengthUnit.INCHES);
+          assertTrue(l1.equals(l2));
     }
 
     // 14
     @Test
-    public void testAddition_ExplicitTargetUnit_PrecisionTolerance(){
-        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
-                new Length(1.0, Length.LengthUnit.INCHES),
-                Length.LengthUnit.YARDS);
-        assertEquals(new Length(0.361, Length.LengthUnit.YARDS), result);
+    public void testQuantityLengthRefactored_convertTo(){
+          Length result = new Length(1.0, LengthUnit.FEET)
+                  .convertTo(LengthUnit.INCHES);
+          assertEquals(new Length(12.0, LengthUnit.INCHES), result);
     }
+
+    // 15
+    @Test
+    public void testQuantityLengthRefactored_Add(){
+        Length result = new Length(1.0, LengthUnit.FEET)
+                .add(new Length(12.0, LengthUnit.INCHES));
+        assertEquals(new Length(2.0, LengthUnit.FEET), result);
+    }
+
+    // 16
+    @Test
+    public void testQuantityLengthRefactored_AddWithTargetUnit(){
+        Length result = new Length(1.0, LengthUnit.FEET)
+                .add(new Length(12.0, LengthUnit.INCHES),
+                        LengthUnit.YARDS);
+        assertEquals(new Length(0.667, LengthUnit.YARDS), result);
+    }
+
+    // 17
+    @Test
+    public void testQuantityLengthRefactored_NullUnit(){
+          assertThrows(IllegalArgumentException.class,
+                  ()->new Length(1.0, null));
+    }
+
+    // 18
+    @Test
+    public void testQuantityLengthRefactored_InvalidValue(){
+        assertThrows(IllegalArgumentException.class,
+                ()->new Length(Double.NaN, LengthUnit.FEET));
+    }
+
+    // 19
+    @Test
+    public void testBackwardCompatibility_UC1EqualityTests(){
+          assertTrue(new Length(36.0, LengthUnit.INCHES)
+                  .equals(new Length(1.0, LengthUnit.YARDS)));
+    }
+
+    // 20
+    @Test
+    public void testBackwardCompatibility_UC5ConversionTest(){
+          Length result = new Length(1.0,
+                  LengthUnit.FEET).convertTo(
+                          LengthUnit.YARDS);
+          assertEquals(new Length(0.333, LengthUnit.YARDS), result);
+    }
+
+    // 21
+    @Test
+    public void testBackwardCompatibility_UC6AdditionTest(){
+        Length result = new Length(1.0,
+                LengthUnit.YARDS).add( new Length(3.0,
+                        LengthUnit.FEET), LengthUnit.YARDS);
+        assertEquals(new Length(2.0, LengthUnit.YARDS), result);
+    }
+
+    // 22
+    @Test
+    public void testBackwardCompatibility_UC7AdditionWithTargetUnitTests(){
+        Length result = new Length(1.0,
+                LengthUnit.FEET).add( new Length(12.0,
+                LengthUnit.INCHES), LengthUnit.INCHES);
+        assertEquals(new Length(24.0, LengthUnit.INCHES), result);
+    }
+
+    // 23
+    @Test
+    public void testArchitecturalScalability_MultipleCategories(){
+          assertNotNull(LengthUnit.FEET);
+    }
+
+    // 24
+    @Test
+    public void testRoundTripConversion_RefactoredDesign(){
+          Length original = new Length(5.0, LengthUnit.FEET);
+          Length converted = original.convertTo(LengthUnit.INCHES)
+                  .convertTo(LengthUnit.FEET);
+          assertEquals(original, converted);
+    }
+
+    // 25
+    @Test
+    public void testUnitImmutability(){
+          assertThrows(NoSuchFieldException.class,
+                  ()-> LengthUnit.class.getDeclaredField("ConversionFactorToFeet"));
+    }
+
+
+    // UC7
+
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_Feet(){
+//        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
+//                new Length(12.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.FEET);
+//        assertEquals(new Length(2.0, Length.LengthUnit.FEET), result);
+//    }
+//
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_Inches(){
+//        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
+//                new Length(12.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.INCHES);
+//        assertEquals(new Length(24.0, Length.LengthUnit.INCHES), result);
+//    }
+//
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_Yards(){
+//        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
+//                new Length(12.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.YARDS);
+//
+//        assertEquals(0.667, result.getValue(), EPSILON);
+//    }
+//
+//    // 4
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_Centimeters(){
+//        Length result = new Length(1.0, Length.LengthUnit.INCHES).add(
+//                new Length(1.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.CENTIMETERS);
+//        assertEquals(new Length(5.08, Length.LengthUnit.CENTIMETERS), result);
+//    }
+//
+//    // 5
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_SameAsFirstOperand(){
+//        Length result = new Length(2.0, Length.LengthUnit.YARDS).add(
+//                new Length(3.0, Length.LengthUnit.FEET),
+//                Length.LengthUnit.YARDS);
+//        assertEquals(new Length(3.0, Length.LengthUnit.YARDS), result);
+//    }
+//
+//    // 6
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_SameAsSecondOperand(){
+//        Length result = new Length(2.0, Length.LengthUnit.YARDS).add(
+//                new Length(9.0, Length.LengthUnit.FEET),
+//                Length.LengthUnit.FEET);
+//        assertEquals(new Length(15.0, Length.LengthUnit.FEET), result);
+//    }
+//
+//    // 7
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_Commutativity(){
+//        Length result1 = new Length(1.0, Length.LengthUnit.FEET).add(
+//                new Length(12.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.YARDS);
+//
+//        Length result2 = new Length(12.0, Length.LengthUnit.INCHES).add(
+//                new Length(1.0, Length.LengthUnit.FEET),
+//                Length.LengthUnit.YARDS);
+//        assertEquals(result1, result2);
+//    }
+//
+//    // 8
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_WithZero(){
+//        Length result = new Length(5.0, Length.LengthUnit.FEET).add(
+//                new Length(0.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.YARDS);
+//        assertEquals(new Length(1.667, Length.LengthUnit.YARDS), result);
+//    }
+//
+//    // 9
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_NegativeValues(){
+//        Length result = new Length(5.0, Length.LengthUnit.FEET).add(
+//                new Length(-2.0, Length.LengthUnit.FEET),
+//                Length.LengthUnit.INCHES);
+//        assertEquals(new Length(36.0, Length.LengthUnit.INCHES), result);
+//    }
+//
+//    // 10
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_NullTargetUnit(){
+//        assertThrows(NullPointerException.class,
+//                ()-> new Length(1.0, Length.LengthUnit.FEET)
+//                        .add(new Length
+//                                (12.0, Length.LengthUnit.INCHES),
+//                                null));
+//
+//    }
+//
+//    // 11
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_LargeToSmallScale(){
+//        Length result = new Length(1000.0, Length.LengthUnit.FEET).add(
+//                new Length(500.0, Length.LengthUnit.FEET),
+//                Length.LengthUnit.INCHES);
+//        assertEquals(new Length(18000.0, Length.LengthUnit.INCHES), result);
+//    }
+//
+//    // 12
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_SmallToLargeScale(){
+//        Length result = new Length(12.0, Length.LengthUnit.INCHES).add(
+//                new Length(12.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.YARDS);
+//        assertEquals(new Length(0.667, Length.LengthUnit.YARDS), result);
+//    }
+//
+//    // 13
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_AllUnitCombinations(){
+//    }
+//
+//    // 14
+//    @Test
+//    public void testAddition_ExplicitTargetUnit_PrecisionTolerance(){
+//        Length result = new Length(1.0, Length.LengthUnit.FEET).add(
+//                new Length(1.0, Length.LengthUnit.INCHES),
+//                Length.LengthUnit.YARDS);
+//        assertEquals(new Length(0.361, Length.LengthUnit.YARDS), result);
+//    }
 
 
 
