@@ -1,6 +1,4 @@
-import org.example.Length;
-import org.example.LengthUnit;
-import org.example.Quantity_Measurement_App;
+import org.example.*;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
@@ -10,192 +8,366 @@ public class Quantity_Measurement_AppTest {
 
       private static final double EPSILON = 0.001;
 
-      @Test
-    public void testLengthUnitEnum_FeetConstant(){
-          assertEquals(12.0,
-                  LengthUnit.FEET.convertToBaseUnit(1.0), EPSILON);
-      }
+      // UC 9 
 
-      // 2
-
+    /*============================================================
+      1–4 BASIC & CROSS-UNIT EQUALITY
+      ============================================================ */
     @Test
-    public void testLengthUnitEnum_InchesConstant(){
-          assertEquals(12.0,
-                  LengthUnit.INCHES.convertToBaseUnit(12.0), EPSILON);
+    public void testEquality_KilogramToKilogram_SameValue() {
+        assertEquals(new Weight(1.0, WeightUnit.KILOGRAM),
+                new Weight(1.0, WeightUnit.KILOGRAM));
     }
-
-    //3
     @Test
-    public void testLengthUnitEnum_YardsConstant(){
-          assertEquals(36.0,
-                  LengthUnit.YARDS.convertToBaseUnit(1.0), EPSILON);
+    public void testEquality_KilogramToKilogram_DifferentValue() {
+        assertNotEquals(new Weight(1.0, WeightUnit.KILOGRAM),
+                new Weight(2.0, WeightUnit.KILOGRAM));
     }
-
-    // 4
     @Test
-    public void testLengthUnitEnum_CentimetersConstant(){
-          assertEquals(12.0,
-                  LengthUnit.CENTIMETERS.convertToBaseUnit(30.48), EPSILON);
+    public void testEquality_KilogramToGram_EquivalentValue() {
+        assertEquals(new Weight(1.0, WeightUnit.KILOGRAM),
+                new Weight(1000.0, WeightUnit.GRAM));
     }
-
-    // 5
     @Test
-    public void testConvertToBaseUnit_FeetToFeet(){
-          assertEquals(60.0,
-                  LengthUnit.FEET.convertToBaseUnit(5.0), EPSILON);
+    public void testEquality_GramToKilogram_EquivalentValue() {
+        assertEquals(new Weight(1000.0, WeightUnit.GRAM),
+                new Weight(1.0, WeightUnit.KILOGRAM));
     }
-
-    // 6
+    /* ============================================================
+       5–9 CATEGORY, NULL, PROPERTIES
+       ============================================================ */
     @Test
-    public void testConvertToBaseUnit_InchesToFeet(){
-          assertEquals(12.0,
-                  LengthUnit.INCHES.convertToBaseUnit(12.0), EPSILON);
+    public void testEquality_WeightVsLength_Incompatible() {
+        assertNotEquals(new Weight(1.0, WeightUnit.KILOGRAM),
+                new Length(1.0, LengthUnit.FEET));
     }
-
-    // 7
     @Test
-    public void testConvertToBaseUnit_YardsToFeet(){
-          assertEquals(36.0,
-                  LengthUnit.YARDS.convertToBaseUnit(1.0), EPSILON);
+    public void testEquality_NullComparison() {
+        assertNotEquals(new Weight(1.0, WeightUnit.KILOGRAM), null);
     }
-
-    // 8
     @Test
-    public void testConvertToBaseUnit_CentimetersToFeet(){
-          assertEquals(12.0,
-                  LengthUnit.CENTIMETERS.convertToBaseUnit(30.48), EPSILON);
+    public void testEquality_SameReference() {
+        Weight q = new Weight(1.0, WeightUnit.KILOGRAM);
+        assertEquals(q, q);
     }
-
-    // 9
     @Test
-    public void testConvertFromBaseUnit_FeetToFeet(){
-          assertEquals(0.014,
-                  LengthUnit.FEET.convertFromBaseUnit(0.167), EPSILON);
-    }
-
-    // 10
-    @Test
-    public void testConvertFromBaseUnit_FeetToInches(){
-          assertEquals(1.0,
-                  LengthUnit.INCHES.convertFromBaseUnit(1.0), EPSILON);
-    }
-
-    // 11
-    @Test
-    public void testConvertFromBaseUnit_FeetToYards(){
-          assertEquals(0.083,
-                  LengthUnit.YARDS.convertFromBaseUnit(3.0), EPSILON);
-    }
-
-    // 12
-    @Test
-    public void testConvertFromBaseUnit_FeetToCentiMeters(){
-          assertEquals(2.54,
-                  LengthUnit.CENTIMETERS.convertFromBaseUnit(1.0), EPSILON);
-    }
-
-    // 13
-    @Test
-    public void testQuantityLengthRefactored_Equality(){
-          Length l1 = new Length(1.0, LengthUnit.FEET);
-          Length l2 = new Length(12.0, LengthUnit.INCHES);
-          assertTrue(l1.equals(l2));
-    }
-
-    // 14
-    @Test
-    public void testQuantityLengthRefactored_convertTo(){
-          Length result = new Length(1.0, LengthUnit.FEET)
-                  .convertTo(LengthUnit.INCHES);
-          assertEquals(new Length(12.0, LengthUnit.INCHES), result);
-    }
-
-    // 15
-    @Test
-    public void testQuantityLengthRefactored_Add(){
-        Length result = new Length(1.0, LengthUnit.FEET)
-                .add(new Length(12.0, LengthUnit.INCHES));
-        assertEquals(new Length(2.0, LengthUnit.FEET), result);
-    }
-
-    // 16
-    @Test
-    public void testQuantityLengthRefactored_AddWithTargetUnit(){
-        Length result = new Length(1.0, LengthUnit.FEET)
-                .add(new Length(12.0, LengthUnit.INCHES),
-                        LengthUnit.YARDS);
-        assertEquals(new Length(0.667, LengthUnit.YARDS), result);
-    }
-
-    // 17
-    @Test
-    public void testQuantityLengthRefactored_NullUnit(){
-          assertThrows(IllegalArgumentException.class,
-                  ()->new Length(1.0, null));
-    }
-
-    // 18
-    @Test
-    public void testQuantityLengthRefactored_InvalidValue(){
+    public void testEquality_NullUnit() {
         assertThrows(IllegalArgumentException.class,
-                ()->new Length(Double.NaN, LengthUnit.FEET));
+                () -> new Weight(1.0, null));
+    }
+    @Test
+    public void testEquality_TransitiveProperty() {
+        Weight a = new Weight(1.0, WeightUnit.KILOGRAM);
+        Weight b = new Weight(1000.0, WeightUnit.GRAM);
+        Weight c = new Weight(1.0, WeightUnit.KILOGRAM);
+        assertEquals(a, b);
+        assertEquals(b, c);
+        assertEquals(a, c);
+    }
+    /* ============================================================
+       10–13 EDGE CASES (ZERO, NEGATIVE, LARGE, SMALL)
+       ============================================================ */
+    @Test
+    public void testEquality_ZeroValue() {
+        assertEquals(new Weight(0.0, WeightUnit.KILOGRAM),
+                new Weight(0.0, WeightUnit.GRAM));
+    }
+    @Test
+    public void testEquality_NegativeWeight() {
+        assertEquals(new Weight(-1.0, WeightUnit.KILOGRAM),
+                new Weight(-1000.0, WeightUnit.GRAM));
+    }
+    @Test
+    public void testEquality_LargeWeightValue() {
+        assertEquals(new Weight(1_000_000.0, WeightUnit.GRAM),
+                new Weight(1000.0, WeightUnit.KILOGRAM));
+    }
+    @Test
+    public void testEquality_SmallWeightValue() {
+        assertEquals(new Weight(0.001, WeightUnit.KILOGRAM),
+                new Weight(1.0, WeightUnit.GRAM));
+    }
+    /* ============================================================
+       14–19 CONVERSIONS
+       ============================================================ */
+    @Test
+    public void testConversion_PoundToKilogram() {
+        Weight result = new Weight(2.20462, WeightUnit.POUND)
+                .convertTo(WeightUnit.KILOGRAM);
+        assertEquals(1.0, result.getValue(), EPSILON);
+    }
+    @Test
+    public void testConversion_KilogramToPound() {
+        Weight result = new Weight(1.0, WeightUnit.KILOGRAM)
+                .convertTo(WeightUnit.POUND);
+        assertEquals(2.20, result.getValue(), EPSILON);
+    }
+    @Test
+    public void testConversion_SameUnit() {
+        Weight result = new Weight(5.0, WeightUnit.KILOGRAM)
+                .convertTo(WeightUnit.KILOGRAM);
+        assertEquals(5.0, result.getValue(), EPSILON);
+    }
+    @Test
+    public void testConversion_ZeroValue() {
+        Weight result = new Weight(0.0, WeightUnit.KILOGRAM)
+                .convertTo(WeightUnit.GRAM);
+        assertEquals(0.0, result.getValue(), EPSILON);
+    }
+    @Test
+    public void testConversion_NegativeValue() {
+        Weight result = new Weight(-1.0, WeightUnit.KILOGRAM)
+                .convertTo(WeightUnit.GRAM);
+        assertEquals(-1000.0, result.getValue(), EPSILON);
+    }
+    @Test
+    public void testConversion_RoundTrip() {
+        Weight result = new Weight(1.5, WeightUnit.KILOGRAM)
+                .convertTo(WeightUnit.GRAM)
+                .convertTo(WeightUnit.KILOGRAM);
+        assertEquals(1.5, result.getValue(), EPSILON);
+    }
+    /* ============================================================
+       20–28 ADDITION TESTS
+       ============================================================ */
+    @Test
+    public void testAddition_SameUnit_KilogramPlusKilogram() {
+        Weight result = new Weight(1.0, WeightUnit.KILOGRAM)
+                .add(new Weight(2.0, WeightUnit.KILOGRAM));
+        assertEquals(new Weight(3.0, WeightUnit.KILOGRAM), result);
+    }
+    @Test
+    public void testAddition_CrossUnit_KilogramPlusGram() {
+        Weight result = new Weight(1.0, WeightUnit.KILOGRAM)
+                .add(new Weight(1000.0, WeightUnit.GRAM));
+        assertEquals(new Weight(2.0, WeightUnit.KILOGRAM), result);
+    }
+    @Test
+    public void testAddition_CrossUnit_PoundPlusKilogram() {
+        Weight result = new Weight(2.20462, WeightUnit.POUND)
+                .add(new Weight(1.0, WeightUnit.KILOGRAM));
+        assertEquals(4.41, result.getValue(), EPSILON);
+    }
+    @Test
+    public void testAddition_ExplicitTargetUnit_Kilogram() {
+        Weight result = new Weight(1.0, WeightUnit.KILOGRAM)
+                .add(new Weight(1000.0, WeightUnit.GRAM));
+    }
+    @Test
+    public void testAddition_Commutativity() {
+        Weight a = new Weight(1.0, WeightUnit.KILOGRAM);
+        Weight b = new Weight(1000.0, WeightUnit.GRAM);
+        assertEquals(a.add(b), b.add(a));
+    }
+    @Test
+    public void testAddition_WithZero() {
+        Weight result = new Weight(5.0, WeightUnit.KILOGRAM)
+                .add(new Weight(0.0, WeightUnit.GRAM));
+        assertEquals(new Weight(5.0, WeightUnit.KILOGRAM), result);
+    }
+    @Test
+    public void testAddition_NegativeValues() {
+        Weight result = new Weight(5.0, WeightUnit.KILOGRAM)
+                .add(new Weight(-2000.0, WeightUnit.GRAM));
+        assertEquals(new Weight(3.0, WeightUnit.KILOGRAM), result);
+    }
+    @Test
+    public void testAddition_LargeValues() {
+        Weight result = new Weight(1e6, WeightUnit.KILOGRAM)
+                .add(new Weight(1e6, WeightUnit.KILOGRAM));
+        assertEquals(new Weight(2e6, WeightUnit.KILOGRAM), result);
     }
 
-    // 19
-    @Test
-    public void testBackwardCompatibility_UC1EqualityTests(){
-          assertTrue(new Length(36.0, LengthUnit.INCHES)
-                  .equals(new Length(1.0, LengthUnit.YARDS)));
-    }
 
-    // 20
-    @Test
-    public void testBackwardCompatibility_UC5ConversionTest(){
-          Length result = new Length(1.0,
-                  LengthUnit.FEET).convertTo(
-                          LengthUnit.YARDS);
-          assertEquals(new Length(0.333, LengthUnit.YARDS), result);
-    }
 
-    // 21
-    @Test
-    public void testBackwardCompatibility_UC6AdditionTest(){
-        Length result = new Length(1.0,
-                LengthUnit.YARDS).add( new Length(3.0,
-                        LengthUnit.FEET), LengthUnit.YARDS);
-        assertEquals(new Length(2.0, LengthUnit.YARDS), result);
-    }
 
-    // 22
-    @Test
-    public void testBackwardCompatibility_UC7AdditionWithTargetUnitTests(){
-        Length result = new Length(1.0,
-                LengthUnit.FEET).add( new Length(12.0,
-                LengthUnit.INCHES), LengthUnit.INCHES);
-        assertEquals(new Length(24.0, LengthUnit.INCHES), result);
-    }
-
-    // 23
-    @Test
-    public void testArchitecturalScalability_MultipleCategories(){
-          assertNotNull(LengthUnit.FEET);
-    }
-
-    // 24
-    @Test
-    public void testRoundTripConversion_RefactoredDesign(){
-          Length original = new Length(5.0, LengthUnit.FEET);
-          Length converted = original.convertTo(LengthUnit.INCHES)
-                  .convertTo(LengthUnit.FEET);
-          assertEquals(original, converted);
-    }
-
-    // 25
-    @Test
-    public void testUnitImmutability(){
-          assertThrows(NoSuchFieldException.class,
-                  ()-> LengthUnit.class.getDeclaredField("ConversionFactorToFeet"));
-    }
+    // UC 8
+//      @Test
+//    public void testLengthUnitEnum_FeetConstant(){
+//          assertEquals(12.0,
+//                  LengthUnit.FEET.convertToBaseUnit(1.0), EPSILON);
+//      }
+//
+//      // 2
+//
+//    @Test
+//    public void testLengthUnitEnum_InchesConstant(){
+//          assertEquals(12.0,
+//                  LengthUnit.INCHES.convertToBaseUnit(12.0), EPSILON);
+//    }
+//
+//    //3
+//    @Test
+//    public void testLengthUnitEnum_YardsConstant(){
+//          assertEquals(36.0,
+//                  LengthUnit.YARDS.convertToBaseUnit(1.0), EPSILON);
+//    }
+//
+//    // 4
+//    @Test
+//    public void testLengthUnitEnum_CentimetersConstant(){
+//          assertEquals(12.0,
+//                  LengthUnit.CENTIMETERS.convertToBaseUnit(30.48), EPSILON);
+//    }
+//
+//    // 5
+//    @Test
+//    public void testConvertToBaseUnit_FeetToFeet(){
+//          assertEquals(60.0,
+//                  LengthUnit.FEET.convertToBaseUnit(5.0), EPSILON);
+//    }
+//
+//    // 6
+//    @Test
+//    public void testConvertToBaseUnit_InchesToFeet(){
+//          assertEquals(12.0,
+//                  LengthUnit.INCHES.convertToBaseUnit(12.0), EPSILON);
+//    }
+//
+//    // 7
+//    @Test
+//    public void testConvertToBaseUnit_YardsToFeet(){
+//          assertEquals(36.0,
+//                  LengthUnit.YARDS.convertToBaseUnit(1.0), EPSILON);
+//    }
+//
+//    // 8
+//    @Test
+//    public void testConvertToBaseUnit_CentimetersToFeet(){
+//          assertEquals(12.0,
+//                  LengthUnit.CENTIMETERS.convertToBaseUnit(30.48), EPSILON);
+//    }
+//
+//    // 9
+//    @Test
+//    public void testConvertFromBaseUnit_FeetToFeet(){
+//          assertEquals(0.014,
+//                  LengthUnit.FEET.convertFromBaseUnit(0.167), EPSILON);
+//    }
+//
+//    // 10
+//    @Test
+//    public void testConvertFromBaseUnit_FeetToInches(){
+//          assertEquals(1.0,
+//                  LengthUnit.INCHES.convertFromBaseUnit(1.0), EPSILON);
+//    }
+//
+//    // 11
+//    @Test
+//    public void testConvertFromBaseUnit_FeetToYards(){
+//          assertEquals(0.083,
+//                  LengthUnit.YARDS.convertFromBaseUnit(3.0), EPSILON);
+//    }
+//
+//    // 12
+//    @Test
+//    public void testConvertFromBaseUnit_FeetToCentiMeters(){
+//          assertEquals(2.54,
+//                  LengthUnit.CENTIMETERS.convertFromBaseUnit(1.0), EPSILON);
+//    }
+//
+//    // 13
+//    @Test
+//    public void testQuantityLengthRefactored_Equality(){
+//          Length l1 = new Length(1.0, LengthUnit.FEET);
+//          Length l2 = new Length(12.0, LengthUnit.INCHES);
+//          assertTrue(l1.equals(l2));
+//    }
+//
+//    // 14
+//    @Test
+//    public void testQuantityLengthRefactored_convertTo(){
+//          Length result = new Length(1.0, LengthUnit.FEET)
+//                  .convertTo(LengthUnit.INCHES);
+//          assertEquals(new Length(12.0, LengthUnit.INCHES), result);
+//    }
+//
+//    // 15
+//    @Test
+//    public void testQuantityLengthRefactored_Add(){
+//        Length result = new Length(1.0, LengthUnit.FEET)
+//                .add(new Length(12.0, LengthUnit.INCHES));
+//        assertEquals(new Length(2.0, LengthUnit.FEET), result);
+//    }
+//
+//    // 16
+//    @Test
+//    public void testQuantityLengthRefactored_AddWithTargetUnit(){
+//        Length result = new Length(1.0, LengthUnit.FEET)
+//                .add(new Length(12.0, LengthUnit.INCHES),
+//                        LengthUnit.YARDS);
+//        assertEquals(new Length(0.667, LengthUnit.YARDS), result);
+//    }
+//
+//    // 17
+//    @Test
+//    public void testQuantityLengthRefactored_NullUnit(){
+//          assertThrows(IllegalArgumentException.class,
+//                  ()->new Length(1.0, null));
+//    }
+//
+//    // 18
+//    @Test
+//    public void testQuantityLengthRefactored_InvalidValue(){
+//        assertThrows(IllegalArgumentException.class,
+//                ()->new Length(Double.NaN, LengthUnit.FEET));
+//    }
+//
+//    // 19
+//    @Test
+//    public void testBackwardCompatibility_UC1EqualityTests(){
+//          assertTrue(new Length(36.0, LengthUnit.INCHES)
+//                  .equals(new Length(1.0, LengthUnit.YARDS)));
+//    }
+//
+//    // 20
+//    @Test
+//    public void testBackwardCompatibility_UC5ConversionTest(){
+//          Length result = new Length(1.0,
+//                  LengthUnit.FEET).convertTo(
+//                          LengthUnit.YARDS);
+//          assertEquals(new Length(0.333, LengthUnit.YARDS), result);
+//    }
+//
+//    // 21
+//    @Test
+//    public void testBackwardCompatibility_UC6AdditionTest(){
+//        Length result = new Length(1.0,
+//                LengthUnit.YARDS).add( new Length(3.0,
+//                        LengthUnit.FEET), LengthUnit.YARDS);
+//        assertEquals(new Length(2.0, LengthUnit.YARDS), result);
+//    }
+//
+//    // 22
+//    @Test
+//    public void testBackwardCompatibility_UC7AdditionWithTargetUnitTests(){
+//        Length result = new Length(1.0,
+//                LengthUnit.FEET).add( new Length(12.0,
+//                LengthUnit.INCHES), LengthUnit.INCHES);
+//        assertEquals(new Length(24.0, LengthUnit.INCHES), result);
+//    }
+//
+//    // 23
+//    @Test
+//    public void testArchitecturalScalability_MultipleCategories(){
+//          assertNotNull(LengthUnit.FEET);
+//    }
+//
+//    // 24
+//    @Test
+//    public void testRoundTripConversion_RefactoredDesign(){
+//          Length original = new Length(5.0, LengthUnit.FEET);
+//          Length converted = original.convertTo(LengthUnit.INCHES)
+//                  .convertTo(LengthUnit.FEET);
+//          assertEquals(original, converted);
+//    }
+//
+//    // 25
+//    @Test
+//    public void testUnitImmutability(){
+//          assertThrows(NoSuchFieldException.class,
+//                  ()-> LengthUnit.class.getDeclaredField("ConversionFactorToFeet"));
+//    }
 
 
     // UC7

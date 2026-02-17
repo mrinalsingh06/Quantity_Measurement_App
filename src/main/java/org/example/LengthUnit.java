@@ -26,6 +26,6 @@ public enum LengthUnit {
     }
 
     private double round(double value){
-        return Math.round(value * 1000.0)/1000.0;
+        return Math.round(value * 1000.00)/1000.00;
     }
 }
